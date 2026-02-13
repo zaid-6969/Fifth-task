@@ -1,0 +1,10 @@
+body::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+  background-color: rgb(247, 249, 252);
+}
+
+.css-1ygil4i-MuiToolbar-root {
+  padding: 0px;
+  height: 0px !important;
+}
