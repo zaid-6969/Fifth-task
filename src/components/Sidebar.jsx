@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Drawer,
   List,
@@ -6,25 +6,61 @@ import {
   ListItemIcon,
   ListItemText,
   ListSubheader,
+  Collapse,
   Badge,
   Toolbar,
   Box,
+  Typography,
 } from "@mui/material";
 
-import DashboardIcon from "@mui/icons-material/Dashboard";
+import TuneIcon from "@mui/icons-material/Tune";
+import DashboardIcon from "@mui/icons-material/Tune";
 import DescriptionIcon from "@mui/icons-material/Description";
 import WorkIcon from "@mui/icons-material/Work";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
-import InventoryIcon from "@mui/icons-material/Inventory";
-import ReceiptIcon from "@mui/icons-material/Receipt";
-import TaskIcon from "@mui/icons-material/Task";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import GroupIcon from "@mui/icons-material/Group";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
+import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
+import TaskOutlinedIcon from "@mui/icons-material/TaskOutlined";
+import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
+import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
+import WidgetsOutlinedIcon from "@mui/icons-material/WidgetsOutlined";
+import BarChartOutlinedIcon from "@mui/icons-material/BarChartOutlined";
+import FormatAlignLeftOutlinedIcon from "@mui/icons-material/FormatAlignLeftOutlined";
+import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+
 import image from "../assets/mira.png";
 
 const drawerWidth = 260;
 
 const Sidebar = () => {
+  const [openMenu, setOpenMenu] = useState(null);
+
+  const handleToggle = (menu) => {
+    setOpenMenu(openMenu === menu ? null : menu);
+  };
+
+  const menuItemStyle = {
+    fontSize: 14,
+    fontWeight: 500,
+  };
+
+  const submenuStyle = {
+    pl: 6,
+    color: "#cbd5e1",
+    fontSize: 13,
+    "&:hover": {
+      bgcolor: "#334155",
+    },
+  };
+
+  const parentStyle = {
+    "&:hover": {
+      bgcolor: "#334155",
+    },
+  };
+
   return (
     <Drawer
       variant="permanent"
@@ -33,24 +69,33 @@ const Sidebar = () => {
         flexShrink: 0,
         "& .MuiDrawer-paper": {
           width: drawerWidth,
-          boxSizing: "border-box",
           bgcolor: "rgb(35 48 68)",
           color: "white",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "start",
-          scrollbarWidth: "none",
         },
       }}
     >
       <Toolbar />
 
       <Box sx={{ px: 2 }}>
-        <Box sx={{ mb: 3, fontWeight: 600, fontSize: 18 ,display:'flex', alignItems:'center', gap:1 , width:'100%'}}>
-          <img src={image} alt="" />
-          Mira <span style={{ fontSize: 12, color: "#22c55e" }}>PRO</span>
+        {/* Logo */}
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            mb: 4,
+          }}
+        >
+          <img src={image} alt="logo" width={30} />
+          <Typography fontWeight={600} fontSize={18}>
+            Mira{" "}
+            <Box component="span" sx={{ color: "#22c55e", fontSize: 12 }}>
+              PRO
+            </Box>
+          </Typography>
         </Box>
 
+        {/* ===== PAGES ===== */}
         <List
           subheader={
             <ListSubheader
@@ -58,79 +103,89 @@ const Sidebar = () => {
                 bgcolor: "rgb(35 48 68)",
                 color: "#94a3b8",
                 fontSize: 12,
+                letterSpacing: 1,
               }}
             >
               PAGES
             </ListSubheader>
           }
-          sx={{color:'#94a3b8',}}
         >
-          <ListItemButton width="100%">
-            <ListItemIcon>
-              <DashboardIcon  sx={{color:'#94a3b8',}}/>
+          {/* Dashboard */}
+          <ListItemButton
+            onClick={() => handleToggle("dashboard")}
+            sx={parentStyle}
+          >
+            <ListItemIcon sx={{ color: "#94a3b8" }}>
+              <TuneIcon />
             </ListItemIcon>
-            <ListItemText primary="Dashboard" />
+            <ListItemText primary="Dashboard" primaryTypographyProps={menuItemStyle} />
+            {openMenu === "dashboard" ? <ExpandLess /> : <ExpandMore />}
           </ListItemButton>
 
-          <ListItemButton>
-            <ListItemIcon>
-              <DescriptionIcon  sx={{color:'#94a3b8',}}/>
+          <Collapse in={openMenu === "dashboard"}>
+            <List component="div" disablePadding>
+              <ListItemButton sx={submenuStyle}>
+                <ListItemText primary="Default" />
+              </ListItemButton>
+            </List>
+          </Collapse>
+
+          {/* Pages */}
+          <ListItemButton
+            onClick={() => handleToggle("pages")}
+            sx={parentStyle}
+          >
+            <ListItemIcon sx={{ color: "#94a3b8" }}>
+              <DescriptionIcon />
             </ListItemIcon>
-            <ListItemText primary="Pages" />
+            <ListItemText primary="Pages" primaryTypographyProps={menuItemStyle} />
+            {openMenu === "pages" ? <ExpandLess /> : <ExpandMore />}
           </ListItemButton>
 
-          <ListItemButton>
-            <ListItemIcon>
-              <WorkIcon  sx={{color:'#94a3b8',}}/>
+          <Collapse in={openMenu === "pages"}>
+            <List component="div" disablePadding>
+              <ListItemButton sx={submenuStyle}>
+                <ListItemText primary="Page List" />
+              </ListItemButton>
+            </List>
+          </Collapse>
+
+          {/* Projects */}
+          <ListItemButton sx={parentStyle}>
+            <ListItemIcon sx={{ color: "#94a3b8" }}>
+              <WorkIcon />
             </ListItemIcon>
-            <ListItemText primary="Projects" />
+            <ListItemText primary="Projects" primaryTypographyProps={menuItemStyle} />
             <Badge badgeContent={8} color="primary" />
           </ListItemButton>
 
-          <ListItemButton>
-            <ListItemIcon>
-              <ShoppingCartIcon  sx={{color:'#94a3b8',}}/>
+          {/* Orders */}
+          <ListItemButton sx={parentStyle}>
+            <ListItemIcon sx={{ color: "#94a3b8" }}>
+              <ShoppingCartIcon />
             </ListItemIcon>
-            <ListItemText primary="Orders" />
+            <ListItemText primary="Orders" primaryTypographyProps={menuItemStyle} />
           </ListItemButton>
 
-          <ListItemButton>
-            <ListItemIcon>
-              <InventoryIcon  sx={{color:'#94a3b8',}}/>
+          {/* Products */}
+          <ListItemButton sx={parentStyle}>
+            <ListItemIcon sx={{ color: "#94a3b8" }}>
+              <Inventory2OutlinedIcon />
             </ListItemIcon>
-            <ListItemText primary="Products" />
+            <ListItemText primary="Products" primaryTypographyProps={menuItemStyle} />
           </ListItemButton>
 
-          <ListItemButton>
-            <ListItemIcon>
-              <ReceiptIcon  sx={{color:'#94a3b8',}}/>
+          {/* Tasks */}
+          <ListItemButton sx={parentStyle}>
+            <ListItemIcon sx={{ color: "#94a3b8" }}>
+              <TaskOutlinedIcon />
             </ListItemIcon>
-            <ListItemText primary="Invoices" />
-          </ListItemButton>
-
-          <ListItemButton>
-            <ListItemIcon>
-              <TaskIcon  sx={{color:'#94a3b8',}}/>
-            </ListItemIcon>
-            <ListItemText primary="Tasks" />
+            <ListItemText primary="Tasks" primaryTypographyProps={menuItemStyle} />
             <Badge badgeContent={17} color="primary" />
-          </ListItemButton>
-
-          <ListItemButton>
-            <ListItemIcon>
-              <CalendarMonthIcon  sx={{color:'#94a3b8',}}/>
-            </ListItemIcon>
-            <ListItemText primary="Calendar" />
-          </ListItemButton>
-
-          <ListItemButton>
-            <ListItemIcon>
-              <GroupIcon  sx={{color:'#94a3b8',}}/>
-            </ListItemIcon>
-            <ListItemText primary="Auth" />
           </ListItemButton>
         </List>
 
+        {/* ===== ELEMENTS ===== */}
         <List
           subheader={
             <ListSubheader
@@ -138,30 +193,39 @@ const Sidebar = () => {
                 bgcolor: "rgb(35 48 68)",
                 color: "#94a3b8",
                 fontSize: 12,
+                letterSpacing: 1,
               }}
             >
               ELEMENTS
             </ListSubheader>
           }
         >
-          <ListItemButton sx={{fontSize:12}}>
-            <ListItemText primary="Components" />
+          <ListItemButton sx={parentStyle}>
+            <ListItemIcon sx={{ color: "#94a3b8" }}>
+              <WidgetsOutlinedIcon />
+            </ListItemIcon>
+            <ListItemText primary="Components" primaryTypographyProps={menuItemStyle} />
           </ListItemButton>
 
-          <ListItemButton>
-            <ListItemText primary="Charts" />
+          <ListItemButton sx={parentStyle}>
+            <ListItemIcon sx={{ color: "#94a3b8" }}>
+              <BarChartOutlinedIcon />
+            </ListItemIcon>
+            <ListItemText primary="Charts" primaryTypographyProps={menuItemStyle} />
           </ListItemButton>
 
-          <ListItemButton>
-            <ListItemText primary="Forms" />
+          <ListItemButton sx={parentStyle}>
+            <ListItemIcon sx={{ color: "#94a3b8" }}>
+              <FormatAlignLeftOutlinedIcon />
+            </ListItemIcon>
+            <ListItemText primary="Forms" primaryTypographyProps={menuItemStyle} />
           </ListItemButton>
 
-          <ListItemButton>
-            <ListItemText primary="Tables" />
-          </ListItemButton>
-
-          <ListItemButton>
-            <ListItemText primary="Icons" />
+          <ListItemButton sx={parentStyle}>
+            <ListItemIcon sx={{ color: "#94a3b8" }}>
+              <TableChartOutlinedIcon />
+            </ListItemIcon>
+            <ListItemText primary="Tables" primaryTypographyProps={menuItemStyle} />
           </ListItemButton>
         </List>
       </Box>
